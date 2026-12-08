@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each integer $n\\ge 2$, let $P=p^e$ be the largest prime power at most $n$, with $p$ prime and $e\\ge 1$.",
+      "id": "maximal-prime-power",
+      "lean_fragment": "p.Prime ∧ 0 < e ∧ P = p ^ e ∧ P ≤ n ∧\n    ∀ q f : ℕ, q.Prime → 0 < f → q ^ f ≤ n → q ^ f ≤ P",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "B_1(n)=\\left\\{\\binom{n}{k}: k\\in\\mathbb Z,\\ n-P<k<P,\\ \\gcd(n,k)=1\\right\\}.",
+      "id": "strict-central-coprime-band",
+      "lean_fragment": "((Finset.range (n + 1)).filter fun k =>\n    n - P < k ∧ k < P ∧ n.Coprime k).image (Nat.choose n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Are there infinitely many even integers $n\\ge 2$ that are neither prime powers nor of the form $2^r+2$ for a nonnegative integer $r$, and that satisfy $\\gcd B_1(n)\\ne np$?",
+      "id": "even-exception-infinitude",
+      "lean_fragment": "{n : ℕ | 2 ≤ n ∧ Even n ∧ ¬ IsPrimePow n ∧\n    (∀ r : ℕ, n ≠ 2 ^ r + 2) ∧\n    ∀ P p e : ℕ, chungMaxPrimePower n P p e →\n      (chungCentralCoprimeCoefficients n P).gcd id ≠ n * p}.Infinite",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e285e07382436be42611b98f27c9e08d5a1edfc8",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target expresses infinitude using the strict central band and its finite gcd. The verified proof constructs arbitrarily large rows for which the gcd is divisible by four and the proposed product has exactly one factor of two.",
+      "credit": "Chan-Liang Chung posed the question in arXiv:2612.11603v1, §5, p. 11. TrureTuring supplies the complete Lean proof in ChungEvenCentralBinomialGcdInfinitude.result at commit 04381babe019ea5fedd5b1f763512b3abfc10ef7.",
+      "motivation": "Chung's Theorem 4.5 gives a family of even rows where the central coprime binomial gcd differs from the row number times the distinguished prime. The concluding Problem asks whether exceptions outside this family occur arbitrarily far out.",
+      "statement": "For each integer $n\\ge 2$, let $P=p^e$ be the largest prime power at most $n$, with $p$ prime and $e\\ge 1$. Define\n\\[\nB_1(n)=\\left\\{\\binom{n}{k}: k\\in\\mathbb Z,\\ n-P<k<P,\\ \\gcd(n,k)=1\\right\\}.\n\\]\nAre there infinitely many even integers $n\\ge 2$ that are neither prime powers nor of the form $2^r+2$ for a nonnegative integer $r$, and that satisfy $\\gcd B_1(n)\\ne np$?",
+      "title": "Chung’s question on infinitely many even central binomial GCD exceptions"
+    },
+    "zh": {
+      "contribution": "Lean 用严格中心带及其有限集最大公约数表达无穷性。已验证的证明构造出任意大的行，其最大公约数能被 4 整除，而公式中的乘积恰含一个因子 2。",
+      "credit": "Chan-Liang Chung 在 arXiv:2612.11603v1 第 5 节第 11 页提出此问。TrureTuring 提交 04381babe019ea5fedd5b1f763512b3abfc10ef7 的声明 ChungEvenCentralBinomialGcdInfinitude.result 给出完整 Lean 证明。",
+      "motivation": "Chung 的定理 4.5 给出一族偶数行，其中中心带内下标与行号互素的二项式系数的最大公约数偏离公式。结尾的 Problem 询问这一族之外是否还有任意大的异常行。",
+      "statement": "对每个整数 $n\\ge 2$，设 $P=p^e$ 是不超过 $n$ 的最大素数幂，其中 $p$ 是素数，$e\\ge 1$。定义\n\\[\nB_1(n)=\\left\\{\\binom{n}{k}: k\\in\\mathbb Z,\\ n-P<k<P,\\ \\gcd(n,k)=1\\right\\}.\n\\]\n是否存在无穷多个满足 $\\gcd B_1(n)\\ne np$ 的偶数 $n\\ge 2$，且这些 $n$ 既不是素数幂，也不能写成 $2^r+2$（$r$ 为非负整数）？",
+      "title": "Chung 关于偶数行中心二项式系数最大公约数异常的无穷性问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-161223-48EC-ChungEvenBinomialGCDInfinitude",
+  "review_scope": {
+    "boundary_cases": "All band inequalities are strict. The empty-set gcd is 0. The family exclusion includes 6 via r=2.",
+    "correspondence": {
+      "conclusion": "Infinitely many eligible rows have gcd B₁(n) different from np, where p is the base of P.",
+      "correspondence": "The bilingual statements and frozen target preserve these conditions. The integer indices agree with the natural range, and the universal condition over maximal triples uses the unique maximum and prime base.",
+      "definitions": "Section 1, pp. 2–3 defines the maximal prime power, b(n)=n−P, the strict central band, its coprime subset, and the empty gcd convention.",
+      "hypotheses": "An eligible row is an even integer at least 2, fails to be a prime power and is outside the family 2^r+2.",
+      "reviewer": "site-review-gmYprKKEWlSYu3pwBZ6wBmxvlTfCe-Q9itA3bn-Y8GA",
+      "scope": "The second question of the Problem is complete on its own. The classification, the uniform extra-valuation bound, and Conjectures 5.1–5.3 are separate source questions.",
+      "source_statement": "Chan-Liang Chung, arXiv:2612.11603v1, §5, p. 11, second question of the unnumbered Problem. The first sentence identifies the exceptional rows referred to by the second question."
+    },
+    "dependencies": "The target uses the pinned Mathlib natural binomial coefficient, finite gcd, primality, coprimality and infinite-set definitions. The checked proof imports the pinned TrureTuring module directly.",
+    "domains": "Rows n are natural numbers at least 2. Prime bases, positive prime-power exponents and the excluded exponents are natural numbers. Every integer band index falls between 1 and n−1.",
+    "nonvacuity": "An independent Lean check applies the pinned max_exists to the frozen maximal-prime-power predicate for every n≥2. The pinned result yields an infinite set of qualifying rows.",
+    "preparer": "site-publication-e285e07382436be42611b98f27c9e08d5a1edfc8",
+    "reviewer": "site-review-gmYprKKEWlSYu3pwBZ6wBmxvlTfCe-Q9itA3bn-Y8GA",
+    "source_sha256": "bb776710ce154765882cb70843b91cbfcf683003571291a4edad3bfa16a9df72",
+    "target_digest": "bbf668f0ad152e2fafd39f3423c0d657dd09bfeca50f6165be286746c19fb77a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Chan-Liang Chung"
+    ],
+    "locator": "§5, p. 11, Problem, second question (“Are there infinitely many such n not of the form 2^r + 2?”). See pp. 2–3 for the central band and B₁(n).",
+    "path": "README.md",
+    "prior_credit": "Chung poses the question in arXiv:2612.11603v1. Theorem 4.5 in that version treats the family 2^r+2. TrureTuring proves the infinitude outside this family at revision 04381babe019ea5fedd5b1f763512b3abfc10ef7 in ChungEvenCentralBinomialGcdInfinitude.result.",
+    "revision": "e285e07382436be42611b98f27c9e08d5a1edfc8",
+    "sha256": "bb776710ce154765882cb70843b91cbfcf683003571291a4edad3bfa16a9df72"
+  },
+  "source_digest": "bb776710ce154765882cb70843b91cbfcf683003571291a4edad3bfa16a9df72",
+  "sources": {
+    "README.md": {
+      "sha256": "bb776710ce154765882cb70843b91cbfcf683003571291a4edad3bfa16a9df72"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.GCDMonoid.Finset\nimport Mathlib.Algebra.IsPrimePow\nimport Mathlib.Data.Finset.Range\nimport Mathlib.Data.Nat.Choose.Basic\nimport Mathlib.Data.Set.Finite.Basic\n\n/-- The largest prime power at most n, with prime base and positive exponent. -/\ndef chungMaxPrimePower (n P p e : ℕ) : Prop :=\n  p.Prime ∧ 0 < e ∧ P = p ^ e ∧ P ≤ n ∧\n    ∀ q f : ℕ, q.Prime → 0 < f → q ^ f ≤ n → q ^ f ≤ P\n\n/-- Binomial coefficients with coprime indices in the strict central band. -/\ndef chungCentralCoprimeCoefficients (n P : ℕ) : Finset ℕ :=\n  ((Finset.range (n + 1)).filter fun k =>\n    n - P < k ∧ k < P ∧ n.Coprime k).image (Nat.choose n)\n\n/-- Chung, arXiv:2612.11603v1, §5, p. 11, Problem, second question. -/\ndef wishpool_target_prop : Prop :=\n  {n : ℕ | 2 ≤ n ∧ Even n ∧ ¬ IsPrimePow n ∧\n    (∀ r : ℕ, n ≠ 2 ^ r + 2) ∧\n    ∀ P p e : ℕ, chungMaxPrimePower n P p e →\n      (chungCentralCoprimeCoefficients n P).gcd id ≠ n * p}.Infinite\n",
+    "state": "preparing",
+    "target_digest": "bbf668f0ad152e2fafd39f3423c0d657dd09bfeca50f6165be286746c19fb77a"
+  },
+  "target_id": "proposition"
+}
