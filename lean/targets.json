@@ -9,5 +9,33 @@
   "harness_revision": "abebdce16014650a62b105edfc9566425543bd7f",
   "repository": "lean4human/L4H-20261208-161223-48EC-ChungEvenBinomialGCDInfinitude",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each integer $n\\ge 2$, let $P=p^e$ be the largest prime power at most $n$, with $p$ prime and $e\\ge 1$. Define\n\\[\nB_1(n)=\\left\\{\\binom{n}{k}: k\\in\\mathbb Z,\\ n-P<k<P,\\ \\gcd(n,k)=1\\right\\}.\n\\]\nAre there infinitely many even integers $n\\ge 2$ that are neither prime powers nor of the form $2^r+2$ for a nonnegative integer $r$, and that satisfy $\\gcd B_1(n)\\ne np$?",
+          "title": "Chung’s question on infinitely many even central binomial GCD exceptions",
+          "value": "The question asks whether the formula for the central coprime binomial gcd fails in arbitrarily large even rows beyond the family constructed in Theorem 4.5."
+        },
+        "zh": {
+          "statement": "对每个整数 $n\\ge 2$，设 $P=p^e$ 是不超过 $n$ 的最大素数幂，其中 $p$ 是素数，$e\\ge 1$。定义\n\\[\nB_1(n)=\\left\\{\\binom{n}{k}: k\\in\\mathbb Z,\\ n-P<k<P,\\ \\gcd(n,k)=1\\right\\}.\n\\]\n是否存在无穷多个满足 $\\gcd B_1(n)\\ne np$ 的偶数 $n\\ge 2$，且这些 $n$ 既不是素数幂，也不能写成 $2^r+2$（$r$ 为非负整数）？",
+          "title": "Chung 关于偶数行中心二项式系数最大公约数异常的无穷性问题",
+          "value": "这道题考察在定理 4.5 构造的族之外，中心带中下标与行号互素的二项式系数，其最大公约数是否仍会在任意大的偶数行偏离公式。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Chan-Liang Chung"
+        ],
+        "locator": "§5, p. 11, Problem, second question (“Are there infinitely many such n not of the form 2^r + 2?”). See pp. 2–3 for the central band and B₁(n).",
+        "path": "README.md",
+        "prior_credit": "Chung poses the question in arXiv:2612.11603v1. Theorem 4.5 in that version treats the family 2^r+2. TrureTuring proves the infinitude outside this family at revision 04381babe019ea5fedd5b1f763512b3abfc10ef7 in ChungEvenCentralBinomialGcdInfinitude.result.",
+        "revision": "e285e07382436be42611b98f27c9e08d5a1edfc8",
+        "sha256": "bb776710ce154765882cb70843b91cbfcf683003571291a4edad3bfa16a9df72"
+      },
+      "state": "preparing",
+      "target_digest": "bbf668f0ad152e2fafd39f3423c0d657dd09bfeca50f6165be286746c19fb77a"
+    }
+  }
 }
