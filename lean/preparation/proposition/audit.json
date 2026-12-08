@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The value P=2 is available already at n=2. The strict exponent condition excludes 1 as a prime power.",
+      "clause": "maximal-prime-power",
+      "conclusion": "The selected P is the largest prime power at most n. Uniqueness of prime factorization fixes p, and strict monotonicity of p^e fixes e.",
+      "definitions": "The predicate requires a prime base p, a positive exponent e, equality P=p^e, P≤n, and q^f≤P for every competing prime power at most n.",
+      "dependencies": "Mathlib primality and exponentiation. The existence check uses ChungEvenCentralBinomialGcdInfinitude.max_exists at TrureTuring 04381babe019ea5fedd5b1f763512b3abfc10ef7.",
+      "hypotheses": "The paper defines the maximum on integers n≥2, which are exactly the natural numbers n≥2 used in Lean.",
+      "nonvacuity": "The finite collection contains 2 and has a maximum. The pinned max_exists provides such a triple for every n≥2, and the reviewer applied it to the frozen predicate in Lean.",
+      "quantifiers": "For each n at least 2 the comparison ranges over all primes q and positive exponents f for which q^f is at most n.",
+      "scope_and_credit": "Chung specifies P=p^e and b(n)=n−P in §1, p. 2, citing Granville for the equality with the Soulé threshold.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both endpoints are excluded. Finset.gcd gives 0 for an empty image, matching §1, p. 2.",
+      "clause": "strict-central-coprime-band",
+      "conclusion": "The finite image gives precisely B₁(n). Duplicate values do not affect the gcd.",
+      "definitions": "Chung's endpoints b(n) and n−b(n) become n−P and P. Nat.Coprime n k expresses gcd(n,k)=1, and Nat.choose n k gives the binomial coefficient.",
+      "dependencies": "Mathlib Nat.choose, Nat.Coprime and Finset.gcd. The frozen finite image is definitionally equal to the pinned B1, whose index characterization is mem_B1_iff.",
+      "hypotheses": "P≤n makes subtraction exact and gives 0≤n−P<k<P≤n, so the natural range in Lean covers every allowed integer index.",
+      "nonvacuity": "On the proof's constructed rows n=5·2^a+2, k=2·2^a+1 lies in the strict band and is coprime to n since 5k−2n=1.",
+      "quantifiers": "The finite image contains the coefficients for every integer k satisfying the two strict inequalities and coprimality.",
+      "scope_and_credit": "Chung defines the band on p. 2 and the coprime subcollection B₁(n) on pp. 2–3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The cases r=0 and r=1 give 3 and 4, already excluded by parity and the prime-power condition respectively. The value 6 has r=2 and is excluded by the stated family.",
+      "clause": "even-exception-infinitude",
+      "conclusion": "There are infinitely many such rows. Over the naturals this is equivalent to finding a qualifying row beyond every cutoff.",
+      "definitions": "The exceptional set combines evenness, failure of IsPrimePow, exclusion of n=2^r+2, and the finite gcd inequality against n times the distinguished prime.",
+      "dependencies": "The pinned ChungEvenCentralBinomialGcdInfinitude.result directly elaborates at wishpool_target_prop. Lean 4.35.0 compiled the frozen target, upstream module and proof independently.",
+      "hypotheses": "The preceding sentence of the Problem supplies evenness, the non-prime-power restriction and the gcd inequality. The second question adds exclusion of the power-of-two-plus-two family.",
+      "nonvacuity": "The first crossing construction produces qualifying rows beyond every cutoff and max_exists supplies the maximum for each row.",
+      "quantifiers": "Set.Infinite quantifies over distinct natural rows. Every natural exponent r is excluded, and the inequality holds for every maximal triple for a given row.",
+      "scope_and_credit": "Chan-Liang Chung posed the question in arXiv:2612.11603v1, §5, p. 11. Theorem 4.5 handles the excluded family for r≥3. TrureTuring proves the complete second clause.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "93511fcea7c9296749f07ae52d0c724a56baf089983e0562aaad2fea9beff7e9",
+  "repository": "lean4human/L4H-20261208-161223-48EC-ChungEvenBinomialGCDInfinitude",
+  "reviewer_operation": "site-review-gmYprKKEWlSYu3pwBZ6wBmxvlTfCe-Q9itA3bn-Y8GA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The opening sentence of the §5 Problem gives even non-prime-power rows with gcd B₁(n)≠np, and its second question asks for infinitely many outside 2^r+2. The bilingual frozen text includes this full scope. From §1, P≤n makes the natural subtraction exact and the integer and natural index bands coincide. The finite gcd has the stipulated empty value. An independent Lean build checked maximal-power existence at every admissible row number, definitional agreement with the pinned upstream definitions and the exact affirmative proof of the frozen target.",
+  "source_digest": "bb776710ce154765882cb70843b91cbfcf683003571291a4edad3bfa16a9df72",
+  "target_id": "proposition"
+}
