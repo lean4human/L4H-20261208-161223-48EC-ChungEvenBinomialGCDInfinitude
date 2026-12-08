@@ -24,6 +24,30 @@
           "value": "这道题考察在定理 4.5 构造的族之外，中心带中下标与行号互素的二项式系数，其最大公约数是否仍会在任意大的偶数行偏离公式。"
         }
       },
+      "review": {
+        "boundary_cases": "All band inequalities are strict. The empty-set gcd is 0. The family exclusion includes 6 via r=2.",
+        "correspondence": {
+          "conclusion": "Infinitely many eligible rows have gcd B₁(n) different from np, where p is the base of P.",
+          "correspondence": "The bilingual statements and frozen target preserve these conditions. The integer indices agree with the natural range, and the universal condition over maximal triples uses the unique maximum and prime base.",
+          "definitions": "Section 1, pp. 2–3 defines the maximal prime power, b(n)=n−P, the strict central band, its coprime subset, and the empty gcd convention.",
+          "hypotheses": "An eligible row is an even integer at least 2, fails to be a prime power and is outside the family 2^r+2.",
+          "reviewer": "site-review-gmYprKKEWlSYu3pwBZ6wBmxvlTfCe-Q9itA3bn-Y8GA",
+          "scope": "The second question of the Problem is complete on its own. The classification, the uniform extra-valuation bound, and Conjectures 5.1–5.3 are separate source questions.",
+          "source_statement": "Chan-Liang Chung, arXiv:2612.11603v1, §5, p. 11, second question of the unnumbered Problem. The first sentence identifies the exceptional rows referred to by the second question."
+        },
+        "dependencies": "The target uses the pinned Mathlib natural binomial coefficient, finite gcd, primality, coprimality and infinite-set definitions. The checked proof imports the pinned TrureTuring module directly.",
+        "domains": "Rows n are natural numbers at least 2. Prime bases, positive prime-power exponents and the excluded exponents are natural numbers. Every integer band index falls between 1 and n−1.",
+        "evidence": {
+          "audit_sha256": "741aa08cb0fbf0249cc61a9feeaf3a2a502d3491aae9453a9353b87eff790927",
+          "owner_pull_request": 1,
+          "proposal_sha256": "93511fcea7c9296749f07ae52d0c724a56baf089983e0562aaad2fea9beff7e9"
+        },
+        "nonvacuity": "An independent Lean check applies the pinned max_exists to the frozen maximal-prime-power predicate for every n≥2. The pinned result yields an infinite set of qualifying rows.",
+        "preparer": "site-publication-e285e07382436be42611b98f27c9e08d5a1edfc8",
+        "reviewer": "site-review-gmYprKKEWlSYu3pwBZ6wBmxvlTfCe-Q9itA3bn-Y8GA",
+        "source_sha256": "bb776710ce154765882cb70843b91cbfcf683003571291a4edad3bfa16a9df72",
+        "target_digest": "bbf668f0ad152e2fafd39f3423c0d657dd09bfeca50f6165be286746c19fb77a"
+      },
       "source": {
         "authors": [
           "Chan-Liang Chung"
@@ -34,7 +58,7 @@
         "revision": "e285e07382436be42611b98f27c9e08d5a1edfc8",
         "sha256": "bb776710ce154765882cb70843b91cbfcf683003571291a4edad3bfa16a9df72"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "bbf668f0ad152e2fafd39f3423c0d657dd09bfeca50f6165be286746c19fb77a"
     }
   }
